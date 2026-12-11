@@ -1,0 +1,10 @@
+node_modules/
+.qa/
+.DS_Store
+__pycache__/
+*.pyc
+*.tar.gz
+*.xlsx
+*.xls
+*.csv
+观鸟记录转换_离线版.html

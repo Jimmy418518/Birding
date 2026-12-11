@@ -1,0 +1,11 @@
+{
+  "name": "birdreport-to-ebird",
+  "private": true,
+  "version": "1.1.0",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build.cjs",
+    "dev": "python3 -m http.server 8765 --directory dist"
+  },
+  "description": "中国观鸟记录中心导出文件转 eBird 导入 CSV"
+}

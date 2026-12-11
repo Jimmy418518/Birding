@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "version": 2026,
+  "birdreportCount": 1508,
+  "renameCount": 70,
+  "ebirdCount": 18631,
+  "ebirdChineseSpeciesCount": 11201,
+  "sources": [
+    "https://api.ebird.org/v2/ref/taxonomy/ebird?fmt=csv&locale=en",
+    "https://api.ebird.org/v2/ref/taxonomy/ebird?fmt=csv&locale=zh_SIM&cat=species",
+    "https://api.ebird.org/v2/ref/taxonomy/versions",
+    "https://github.com/CKRainbow/commonBird/blob/main/database/ch4_to_eb_taxon_map.json"
+  ]
+}

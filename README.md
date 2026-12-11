@@ -1,34 +1,46 @@
-This is a Python code for migrating the fixed-point recording data of the CN BirdReport to eBird.
+# 记录中心转 eBird
 
-进入观鸟记录中心网页版主界面，点击右上方昵称进入用户中心：
-<img width="1490" height="858" alt="image" src="https://github.com/user-attachments/assets/98a2839d-5b50-407b-8c65-4f6134dd241e" />
+将中国观鸟记录中心导出的 Excel / CSV 转成 eBird 导入文件。支持批量处理、鸟名匹配、地点记忆和离线使用。所有观察数据仅在浏览器本地处理。
 
-点击左侧报告查询：
-<img width="1511" height="854" alt="image" src="https://github.com/user-attachments/assets/6d296626-e490-489e-a86d-8ef121cf3f95" />
+## 使用
 
-选择定点记报告：
-<img width="1512" height="852" alt="image" src="https://github.com/user-attachments/assets/ece903ef-9e5f-48b4-b3d4-a92a58cbff06" />
+[下载 HTML 发布版](https://github.com/Jimmy418518/Birding/releases/latest)
 
-全选记录：
-<img width="1310" height="795" alt="image" src="https://github.com/user-attachments/assets/a6a35623-d745-4a29-ac15-9354e42a3636" />
-<img width="1311" height="801" alt="image" src="https://github.com/user-attachments/assets/413431fa-5be3-4753-85c5-d8a58de50a92" />
+1. 下载项目根目录的 **index.html**，用浏览器打开。
+2. 上传记录中心导出文件，补全人数、是否记录全部鸟种等缺失信息。
+3. 下载生成的 CSV，在 eBird 选择 **Record Format (Extended)** 上传。超过文件限制时会生成包含多个 CSV 的 ZIP。
 
-点右上角导出到excel：
-<img width="1311" height="810" alt="image" src="https://github.com/user-attachments/assets/bbea0cc7-3850-488a-9017-4f7a84f8c260" />
+CSV 的第一列（俗名）有意留空，第二、三列分别为属名和种加词，请勿删除空列。所有清单校验通过后才能下载，避免遗漏待处理记录。
 
-将excel、py文件放到同一级目录，运行python文件，得到符合eBird导入格式的csv文件。
+扇尾沙锥（Gallinago gallinago）和原鸽（Columba livia）可能仍需在 eBird 选择同名鸟种并点击“应用修正”。这是其他转换项目也复现的导入器特例；工具会给出提示。
 
+## 保留的数据与校验
 
-Make sure the eBird preferences are set as follows.
-<img width="275" height="310" alt="截屏2026-02-13 14 58 42" src="https://github.com/user-attachments/assets/47e8ea74-5528-46d5-8be3-07f5c7e1ae74" />
-<img width="1103" height="547" alt="image" src="https://github.com/user-attachments/assets/25ac08fb-be82-4ad1-8350-bf9fd396ba91" />
+按报告编号分组，保留数量、日期、起止时间和已有努力量。支持科学名变更及中文旧名对照；涉及分类拆分时需确认。缺失数量使用 eBird 的 X，不把零数量改成 1；重复鸟种、跨日或异常时长会阻止导出。坐标可不填，GCJ-02 坐标可显式转换为 WGS84。
 
-选择导入数据：
-<img width="1504" height="860" alt="image" src="https://github.com/user-attachments/assets/d604667a-2e7c-418a-ae2e-0c55a2a15e2c" />
+设置中可替换 eBird 名录，备份和恢复已确认的对应及常用地点。观察记录不存入本机记忆。
 
-上传文件：
-<img width="770" height="406" alt="image" src="https://github.com/user-attachments/assets/6dd2d1f5-7b1e-4e7d-9ba1-ba54384ab20c" />
+## 开发
 
-上传好后，等待网页提示进一步编辑鸟种和地点即可。（这一步耗时可能较长，需要逐一确认信息）
+无需安装前端依赖，SheetJS 和 fflate 已随项目保存。Node.js 用于测试和打包；Python 3 仅用于本地预览或更新名录。
 
+```sh
+npm test
+npm run build
+npm run dev
+```
 
+`npm run build` 在项目根目录生成单文件 `index.html`。`dist/` 是可独立托管的开发版本。更新捆绑名录的脚本为 `scripts/prepare-data.py`，用 `--help` 查看输入要求。
+
+## 数据与来源
+
+- eBird/Clements v2026，官方名录下载于 2026-12-10，包含 18,631 个可报告分类条目。
+- 郑四名录及旧名对照用于匹配；学名变更参考 commonBird 和 Clements 官方 2026 更新。地域拆分不自动猜测。
+- [eBird 官方导入要求](https://support.ebird.org/en/support/solutions/articles/48000907878-upload-spreadsheet-data-to-ebird)
+- [官方分类名录](https://www.birds.cornell.edu/clementschecklist/download/)
+- [commonBird](https://github.com/CKRainbow/commonBird)
+- [名称匹配及沙锥特例的实测记录](https://github.com/Zoziologie/ornitho2ebird/issues/38)
+
+第三方库许可保存在 `research/LICENSE-*.txt`。发布包不包含个人观察文件、地点缓存或账号凭证。
+
+仓库原有 `birdreport_to_ebird.py` 保留作历史版本，当前发布入口为 `index.html`。
