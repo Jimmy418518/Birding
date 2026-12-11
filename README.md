@@ -2,7 +2,7 @@
 
 将中国观鸟记录中心导出的 Excel / CSV 转为 eBird 导入文件。支持批量转换和离线使用，文件仅在本机处理。
 
-**[在线使用](https://bird-record-bridge-jimmy.aiiteamhw.chatgpt.site)** · **[下载 HTML](https://github.com/Jimmy418518/Birding/releases/latest/download/index.html)**
+**[在线使用](https://jimmy418518.github.io/Birding/)** · **[下载 HTML](https://github.com/Jimmy418518/Birding/releases/latest/download/index.html)**
 
 ## 使用方法
 
